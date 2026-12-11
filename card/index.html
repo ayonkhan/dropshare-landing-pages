@@ -132,6 +132,13 @@
   }
   .btn-primary { flex: none; height: 52px; border: 0; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 16px; }
 
+  /* Checksum and footer */
+  details { font-size: 13px; color: var(--muted); padding: 0 6px; }
+  summary { cursor: pointer; min-height: 24px; }
+  details code {
+    display: block; margin-top: 8px; padding: 10px 12px; border-radius: 8px;
+    font: 12px/18px var(--mono); color: var(--text); background: var(--chip); overflow-wrap: anywhere;
+  }
   footer { margin-top: auto; font-size: 12px; color: var(--muted); text-align: center; }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -183,12 +190,18 @@
             Download
           </a>
           <div class="row">
+            <button type="button" class="btn" id="copy-link">Copy link</button>
             <a class="btn btn-original" href="__PATH__">Open original</a>
           </div>
         </div>
       </div>
     </article>
   </main>
+
+  <details class="wrap" id="checksum" hidden>
+    <summary>Verify file integrity (SHA-256)</summary>
+    <code id="checksum-value"></code>
+  </details>
 
   <footer class="wrap" id="footer"></footer>
 
@@ -304,6 +317,26 @@
       box.appendChild(label);
     }
     preview.appendChild(box);
+  }
+
+  // ---------- Copy link ----------
+  var copyLink = document.getElementById('copy-link');
+  copyLink.addEventListener('click', function () {
+    copy(location.href.split('#')[0], copyLink, 'Copy link');
+  });
+  function copy(text, button, label) {
+    var done = function () {
+      button.textContent = 'Copied';
+      setTimeout(function () { button.textContent = label; }, 1600);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+  }
+
+  // ---------- Checksum from the link's #hash, as Dropshare adds it ----------
+  var hash = location.hash.slice(1);
+  if (/^[a-f0-9]{64}$/i.test(hash)) {
+    document.getElementById('checksum-value').textContent = hash;
+    document.getElementById('checksum').hidden = false;
   }
 
   // ---------- Footer ----------
