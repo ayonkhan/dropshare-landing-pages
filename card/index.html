@@ -140,13 +140,14 @@
 </style>
 </head>
 
-<body data-file-url="__PATH__">
+<body data-share-date="__SHAREDATE__" data-unix-date="__UNIXSHAREDATE__" data-file-url="__PATH__">
 
   <header class="wrap top">
     <div class="who">
       <span class="avatar" id="avatar" aria-hidden="true"></span>
       <div class="who-text">
         <span class="line"><strong id="name"></strong> <span id="verb">shared a file</span></span>
+        <time class="when" id="when"></time>
       </div>
     </div>
     <div class="theme" role="group" aria-label="Theme">
@@ -172,6 +173,7 @@
           <div class="chips">
             <span class="chip" id="ext-chip" hidden></span>
             <span class="chip">__FILESIZE__</span>
+            <span class="chip" id="date-chip" hidden></span>
           </div>
         </div>
 
@@ -218,6 +220,36 @@
   var initials = name.split(/\s+/).filter(Boolean).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
   avatar.textContent = initials;
   if (!initials) avatar.hidden = true;                // no name: no empty badge
+
+  // ---------- Dates: ISO first, Unix timestamp as a backup ----------
+  function shareDate() {
+    var iso = body.dataset.shareDate;
+    var d = iso && iso.indexOf('__') !== 0 ? new Date(iso) : null;
+    if (d && !isNaN(d)) return d;
+    var n = Number(body.dataset.unixDate);
+    if (!n || isNaN(n)) return null;
+    return new Date(n > 1e12 ? n : n * 1000); // accept seconds or milliseconds
+  }
+  var date = shareDate();
+  if (date) {
+    var full = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+    var when = document.getElementById('when');
+    when.dateTime = date.toISOString();
+    when.title = full;
+    when.textContent = relative(date);
+    var chip = document.getElementById('date-chip');
+    chip.textContent = full;
+    chip.hidden = false;
+  }
+  function relative(d) {
+    var secs = Math.round((d - Date.now()) / 1000);
+    var units = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
+    var rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
+    for (var i = 0; i < units.length; i++) {
+      if (Math.abs(secs) >= units[i][1]) return rtf.format(Math.round(secs / units[i][1]), units[i][0]);
+    }
+    return 'just now';
+  }
 
   // ---------- File type ----------
   var filename = document.getElementById('filename').textContent.trim();
