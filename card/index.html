@@ -14,11 +14,12 @@
 
 <script>
   /*
-    Settings. Change these two values, then paste the whole file into
+    Settings. Change these three values, then paste the whole file into
     Dropshare › Settings › Landing Page › Custom.
   */
   var SETTINGS = {
     name: 'Your Name',      // shown as "Your Name shared a file"
+    gravatarHash: '',       // SHA-256 of your email for a Gravatar photo; empty shows initials
     footer: ''              // footer text; empty shows the site's address
   };
 
@@ -269,6 +270,15 @@
   var initials = name.split(/\s+/).filter(Boolean).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
   avatar.textContent = initials;
   if (!initials) avatar.hidden = true;                // no name: no empty badge
+  if (/^[a-f0-9]{64}$/i.test(SETTINGS.gravatarHash || '')) {
+    var img = new Image();
+    img.onload = function () {
+      img.className = 'avatar';
+      img.alt = '';
+      avatar.replaceWith(img);                        // the photo replaces the initials, even when hidden
+    };
+    img.src = 'https://gravatar.com/avatar/' + SETTINGS.gravatarHash + '?s=88&d=404';
+  }
 
   // ---------- Dates: ISO first, Unix timestamp as a backup ----------
   function shareDate() {
