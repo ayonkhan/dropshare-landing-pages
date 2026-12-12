@@ -21,7 +21,8 @@ Each template is one HTML file. You paste it into Dropshare, and every file you 
 ## Features
 
 - **Light and dark:** follows the device by default, with a System, Light and Dark switch that the browser remembers.
-- **Previews for every file:** images, video and audio play in the page, and code and text files open in a viewer with line numbers and syntax colours. Any other file shows an icon with its type.
+- **A preview for any file:** an image, video or audio file shows in the page, and a code or text file opens in a viewer with line numbers and syntax colours. Any other file shows an icon with its type.
+- **Video on any device:** a shared video plays inside the page, also on iPhone. It never starts on its own and loads only its first frame until someone presses play.
 - **Mobile-first:** every template works on a phone, with buttons that are easy to tap.
 - **One file:** no build step and no frameworks. The only outside script is the highlighter, and it loads only for code.
 - **Safe for shared code:** code and text are shown as plain text, so a shared HTML file never runs on your page.
@@ -98,10 +99,10 @@ var SETTINGS = {
 To make the Gravatar hash on macOS, use your own email:
 
 ```bash
-printf '%s' 'you@example.com' | tr '[:upper:]' '[:lower:]' | shasum -a 256
+printf '%s' 'you@example.com' | tr '[:upper:]' '[:lower:]' | shasum -a 256 | cut -d ' ' -f 1
 ```
 
-Copy the long string before the `-`. The hash is public in the page, but your email is not.
+Copy the hash it prints. The hash is public in the page, but your email is not.
 
 ## How It Works
 
@@ -125,6 +126,8 @@ For code and text, the page loads the file and shows it with line numbers. Long 
 **Code shows without colours.** The highlighter loads from cdnjs. An ad blocker or a strict network can block it. The code still shows, just without colours.
 
 **An HTML file shows a script I didn't write.** Some ad blockers, such as AdGuard, add their own script to HTML files they download. Open the link on another device to see the real file.
+
+**A video doesn't play.** The browser has to support the video's format. MP4 plays everywhere, but some MOV files play only in Safari.
 
 **A new upload replaced an old one.** Two files with the same name use the same address. In Dropshare, edit the connection's filename and choose **Filename with random**.
 
