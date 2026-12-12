@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en" data-accent="azure">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>__FILENAME__</title>
+
+<meta property="og:title" content="__FILENAME__">
+<meta property="og:description" content="__FILESIZE__">
+<meta property="og:image" content="__PREVIEWURL__">
+<meta property="og:url" content="__LANDINGPAGEURL__">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>
+  /*
+    Settings. Change these four values, then paste the whole file into
+    Dropshare › Settings › Landing Page › Custom.
+  */
+  var SETTINGS = {
+    name: 'Your Name',      // shown as "Your Name shared a file"
+    gravatarHash: '',       // SHA-256 of your email for a Gravatar photo; empty shows initials
+    accent: 'azure',        // indigo, coral, ocean, plum, azure, graphite or green
+    footer: ''              // footer text; empty shows the site's address
+  };
+
+  // Apply the saved theme and the accent before the page paints, so it never flashes.
+  (function () {
+    var root = document.documentElement;
+    root.setAttribute('data-accent', SETTINGS.accent);
+    try {
+      var saved = localStorage.getItem('dslp-theme');
+      if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+  /* Colours: each pair is light, dark. light-dark() picks one from color-scheme. */
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#F6F4EF, #121211);
+    --surface: light-dark(#FFFFFF, #1B1B19);
+    --border: light-dark(#E7E3DA, #2A2A27);
+    --line: light-dark(#D9D4C9, #3A3A36);
+    --text: light-dark(#1A1917, #EDEBE6);
+    --muted: light-dark(#5F5B53, #A19D94);
+    --well: light-dark(#ECE8DF, #242421);
+    --chip: light-dark(#F1EEE7, #262623);
+    --seg-on: light-dark(#FFFFFF, #33332F);
+    --code: light-dark(#FBFAF7, #151514);
+    --line-no: light-dark(#8F8A80, #77736B);
+    --syn-keyword: light-dark(#7C3AED, #C4A7FF);
+    --syn-string: light-dark(#0F7B5F, #6EE7B7);
+    --syn-function: light-dark(#1D4ED8, #93B4FF);
+    --syn-number: light-dark(#B45309, #FCD34D);
+    --syn-comment: light-dark(#8F8A80, #8A867D);
+    --accent: light-dark(#0A6CD6, #4DA8FF);
+    --on-accent: light-dark(#FFFFFF, #03111F);
+    --radius: 22px;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+
+  [data-accent="indigo"] { --accent: light-dark(#3B4BC8, #8B97FF); --on-accent: light-dark(#FFFFFF, #0E1014); }
+  [data-accent="coral"] { --accent: light-dark(#C2410C, #FB923C); --on-accent: light-dark(#FFFFFF, #1A0E05); }
+  [data-accent="ocean"] { --accent: light-dark(#0369A1, #38BDF8); --on-accent: light-dark(#FFFFFF, #04121B); }
+  [data-accent="plum"] { --accent: light-dark(#7C3AED, #C4A7FF); --on-accent: light-dark(#FFFFFF, #150A26); }
+  [data-accent="green"] { --accent: light-dark(#0F7B5F, #4FD1A5); --on-accent: light-dark(#FFFFFF, #0B1A15); }
+  [data-accent="graphite"] {
+    --accent: light-dark(#2B2D31, #E4E5E8); --on-accent: light-dark(#FFFFFF, #111214);
+    --bg: light-dark(#F3F4F6, #111214); --surface: light-dark(#FFFFFF, #1A1B1E);
+    --border: light-dark(#E4E6EA, #2A2C30); --line: light-dark(#D3D6DC, #3A3D42);
+    --text: light-dark(#16181C, #ECEDEF); --muted: light-dark(#5C6068, #A0A4AB);
+    --well: light-dark(#E8EAEE, #222428); --chip: light-dark(#EEF0F3, #25272B);
+    --seg-on: light-dark(#FFFFFF, #33363B); --code: light-dark(#FAFAFB, #141517);
+    --line-no: light-dark(#80848C, #74787F);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    background: var(--bg); color: var(--text);
+    font: 15px/1.5 var(--font);
+    -webkit-font-smoothing: antialiased;
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+    padding: 40px 16px 28px;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  .wrap { width: 100%; max-width: 520px; }
+  body.is-code .wrap { max-width: 760px; }
+
+  /* Header */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .who { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .avatar {
+    flex: none; width: 44px; height: 44px; border-radius: 14px; object-fit: cover;
+    background: var(--accent); color: var(--on-accent);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px;
+  }
+  .who-text { display: flex; flex-direction: column; min-width: 0; }
+  .who-text .line { font-size: 15px; }
+  .who-text .when { font-size: 13px; color: var(--muted); }
+
+  .theme {
+    flex: none; display: flex; gap: 2px; padding: 2px;
+    border-radius: 14px; background: var(--chip); border: 1px solid var(--border);
+  }
+  .theme button {
+    width: 44px; height: 40px; border: 0; border-radius: 12px; cursor: pointer;
+    background: transparent; color: var(--muted);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .theme button[aria-pressed="true"] { background: var(--seg-on); color: var(--text); }
+
+  /* Card */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .preview { background: var(--well); display: flex; align-items: center; justify-content: center; min-height: 160px; }
+  .preview > a { display: block; width: 100%; }
+  .preview img, .preview video { display: block; max-width: 100%; max-height: 70vh; height: auto; margin: 0 auto; }
+  .preview video { width: 100%; background: #000; }
+  .preview audio { width: calc(100% - 32px); margin: 24px 16px; }
+  .preview iframe, .preview object, .preview embed { display: block; width: 100% !important; height: 70vh !important; border: 0; background: #fff; }
+  .file-icon { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 48px 16px; color: var(--muted); }
+  .file-icon .ext {
+    font: 600 12px var(--mono); letter-spacing: .04em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--text);
+  }
+
+  /* Code */
+  .is-code .preview { display: block; background: var(--code); min-height: 0; }
+  .code-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 8px 8px 18px; border-bottom: 1px solid var(--border); background: var(--bg);
+    font-size: 13px; color: var(--muted);
+  }
+  /* The code scrolls inside its own box, so long files never stretch the page. */
+  .code-body { display: flex; align-items: flex-start; font: 13px/22px var(--mono); max-height: 70vh; overflow: auto; overscroll-behavior: contain; }
+  .gutter {
+    margin: 0; padding: 16px 12px 16px 18px; text-align: right; color: var(--line-no);
+    user-select: none; border-right: 1px solid var(--border); white-space: pre;
+    position: sticky; left: 0; z-index: 1; background: var(--code);   /* numbers stay put when scrolling sideways */
+  }
+  .code {
+    margin: 0; padding: 16px 18px; flex: 1 0 auto;
+    white-space: pre; tab-size: 4; color: var(--text);
+  }
+  .code code { font: inherit; }
+  .code.is-text { flex: 1 1 auto; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .show-all { display: block; width: 100%; padding: 12px; border: 0; border-top: 1px solid var(--border); background: var(--bg); color: var(--text); font: 500 14px var(--font); cursor: pointer; }
+  .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in, .hljs-type, .hljs-meta { color: var(--syn-keyword); }
+  .hljs-string, .hljs-attr, .hljs-regexp, .hljs-addition { color: var(--syn-string); }
+  .hljs-title, .hljs-name, .hljs-section, .hljs-selector-class, .hljs-selector-id, .hljs-attribute { color: var(--syn-function); }
+  .hljs-number, .hljs-symbol, .hljs-variable, .hljs-template-variable { color: var(--syn-number); }
+  .hljs-comment, .hljs-quote, .hljs-deletion { color: var(--syn-comment); font-style: italic; }
+
+  /* Details and actions */
+  .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 18px; }
+  .is-code .body { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px; border-top: 1px solid var(--border); }
+  .is-code .meta { flex: 1 1 260px; min-width: 0; }
+  .is-code .actions { flex: 1 1 280px; }
+  .meta { display: flex; flex-direction: column; gap: 6px; }
+  h1 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; overflow-wrap: anywhere; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--chip); }
+
+  .actions { display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; gap: 10px; }
+  .btn {
+    flex: 1; min-width: 0; height: 44px; border-radius: 12px;
+    border: 1px solid var(--line); background: transparent; color: var(--text);
+    font: 500 14px var(--font); text-decoration: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-primary { flex: none; height: 52px; border: 0; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 16px; }
+  .code-bar .btn { flex: none; height: 36px; padding: 0 12px; font-size: 13px; background: var(--surface); }
+  .is-code .actions { flex-direction: row-reverse; }
+  .is-code .btn-primary { flex: 1; height: 48px; font-size: 15px; }
+  .is-code .row { flex: 1; }
+  .is-code .btn-original { display: none; }
+
+  /* Checksum and footer */
+  details { font-size: 13px; color: var(--muted); padding: 0 6px; }
+  summary { cursor: pointer; min-height: 24px; }
+  details code {
+    display: block; margin-top: 8px; padding: 10px 12px; border-radius: 8px;
+    font: 12px/18px var(--mono); color: var(--text); background: var(--chip); overflow-wrap: anywhere;
+  }
+  footer { margin-top: auto; font-size: 12px; color: var(--muted); text-align: center; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn, .theme button { transition: background-color .15s, color .15s; }
+  }
+</style>
+</head>
+
+<body data-share-date="__SHAREDATE__" data-unix-date="__UNIXSHAREDATE__" data-file-type="__FILETYPE__" data-file-url="__PATH__" data-preview-url="__PREVIEWURL__">
+
+  <header class="wrap top">
+    <div class="who">
+      <span class="avatar" id="avatar" aria-hidden="true"></span>
+      <div class="who-text">
+        <span class="line"><strong id="name"></strong> <span id="verb">shared a file</span></span>
+        <time class="when" id="when"></time>
+      </div>
+    </div>
+    <div class="theme" role="group" aria-label="Theme">
+      <button type="button" data-mode="system" aria-label="System theme" aria-pressed="false">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      </button>
+      <button type="button" data-mode="light" aria-label="Light theme" aria-pressed="false">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button type="button" data-mode="dark" aria-label="Dark theme" aria-pressed="false">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="card">
+      <div class="preview" id="preview">__PREVIEW__</div>
+
+      <div class="body">
+        <div class="meta">
+          <h1 id="filename">__FILENAME__</h1>
+          <div class="chips">
+            <span class="chip" id="ext-chip" hidden></span>
+            <span class="chip">__FILESIZE__</span>
+            <span class="chip" id="date-chip" hidden></span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="__PATH__" download>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            Download
+          </a>
+          <div class="row">
+            <button type="button" class="btn" id="copy-link">Copy link</button>
+            <a class="btn btn-original" href="__PATH__">Open original</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <details class="wrap" id="checksum" hidden>
+    <summary>Verify file integrity (SHA-256)</summary>
+    <code id="checksum-value"></code>
+  </details>
+
+  <footer class="wrap" id="footer"></footer>
+
+<script>
+(function () {
+  var body = document.body;
+  var root = document.documentElement;
+
+  // ---------- Theme: system, light or dark, remembered in this browser ----------
+  var buttons = document.querySelectorAll('.theme button');
+  function setMode(mode, save) {
+    if (mode === 'system') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', mode);
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); });
+    if (save) { try { localStorage.setItem('dslp-theme', mode); } catch (e) {} }
+  }
+  setMode(root.getAttribute('data-theme') || 'system', false);
+  buttons.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode, true); }); });
+
+  // ---------- Who shared it ----------
+  var name = (SETTINGS.name || '').trim();
+  document.getElementById('name').textContent = name;
+  function setVerb(text) {
+    document.getElementById('verb').textContent = name ? text : text.charAt(0).toUpperCase() + text.slice(1);
+  }
+  setVerb('shared a file');
+
+  var avatar = document.getElementById('avatar');
+  var initials = name.split(/\s+/).filter(Boolean).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
+  avatar.textContent = initials;
+  if (!initials) avatar.hidden = true;                // no name: no empty badge
+  if (/^[a-f0-9]{64}$/i.test(SETTINGS.gravatarHash || '')) {
+    var img = new Image();
+    img.onload = function () {
+      img.className = 'avatar';
+      img.alt = '';
+      avatar.replaceWith(img);                        // the photo replaces the initials, even when hidden
+    };
+    img.src = 'https://gravatar.com/avatar/' + SETTINGS.gravatarHash + '?s=88&d=404';
+  }
+
+  // ---------- Dates: ISO first, Unix timestamp as a backup ----------
+  function shareDate() {
+    var iso = body.dataset.shareDate;
+    var d = iso && iso.indexOf('__') !== 0 ? new Date(iso) : null;
+    if (d && !isNaN(d)) return d;
+    var n = Number(body.dataset.unixDate);
+    if (!n || isNaN(n)) return null;
+    return new Date(n > 1e12 ? n : n * 1000); // accept seconds or milliseconds
+  }
+  var date = shareDate();
+  if (date) {
+    var full = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+    var when = document.getElementById('when');
+    when.dateTime = date.toISOString();
+    when.title = full;
+    when.textContent = relative(date);
+    var chip = document.getElementById('date-chip');
+    chip.textContent = full;
+    chip.hidden = false;
+  }
+  function relative(d) {
+    var secs = Math.round((d - Date.now()) / 1000);
+    var units = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
+    var rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
+    for (var i = 0; i < units.length; i++) {
+      if (Math.abs(secs) >= units[i][1]) return rtf.format(Math.round(secs / units[i][1]), units[i][0]);
+    }
+    return 'just now';
+  }
+
+  // ---------- File type ----------
+  var filename = document.getElementById('filename').textContent.trim();
+  var ext = (filename.match(/\.([a-z0-9]+)$/i) || [])[1] || '';
+  if (ext) {
+    var extChip = document.getElementById('ext-chip');
+    extChip.textContent = ext.toUpperCase();
+    extChip.hidden = false;
+  }
+
+  var CODE_TYPES = /(source|script|plain-text|json|xml|yaml|markdown|html|css|property-list)/i;
+  var CODE_EXTS = /^(js|mjs|cjs|jsx|ts|tsx|json|html?|css|scss|sass|less|md|markdown|txt|log|xml|ya?ml|toml|ini|conf|env|sh|bash|zsh|fish|ps1|py|rb|php|go|rs|java|kt|kts|swift|c|h|cc|cpp|hpp|cs|fs|vb|sql|lua|pl|r|dart|scala|ex|exs|erl|hs|clj|elm|vue|svelte|astro|graphql|gql|dockerfile|makefile|gradle|tf|hcl|diff|patch|csv)$/i;
+  var LANGS = { js: 'javascript', mjs: 'javascript', cjs: 'javascript', jsx: 'javascript', ts: 'typescript', tsx: 'typescript', md: 'markdown', yml: 'yaml', sh: 'bash', zsh: 'bash', htm: 'xml', html: 'xml', vue: 'xml', svelte: 'xml', py: 'python', rb: 'ruby', rs: 'rust', kt: 'kotlin', cs: 'csharp', cc: 'cpp', hpp: 'cpp', h: 'c', txt: 'plaintext', log: 'plaintext', csv: 'plaintext', tf: 'ini', toml: 'ini', env: 'ini' };
+
+  var preview = document.getElementById('preview');
+  var dropsharePre = preview.querySelector('pre');
+  var hasMedia = preview.querySelector('img, video, audio');
+  var frame = preview.querySelector('iframe, object, embed');   // e.g. a PDF, or a text file shown raw
+  var looksLikeCode = CODE_TYPES.test(body.dataset.fileType || '') || CODE_EXTS.test(ext);
+
+  var image = preview.querySelector('img');
+  var video = preview.querySelector('video');
+
+  if (image && !video) {
+    setVerb('shared an image');
+    // Open the full-size image when it is clicked, useful for tall screenshots.
+    if (!image.closest('a')) {
+      var full = document.createElement('a');
+      full.href = body.dataset.fileUrl;
+      full.target = '_blank';
+      full.rel = 'noopener';
+      full.setAttribute('aria-label', 'Open the full-size image');
+      image.replaceWith(full);
+      full.appendChild(image);
+    }
+    if (!image.alt) image.alt = filename;
+  }
+  if (video) {
+    setVerb('shared a video');
+    // Inline on iPhone, never autoplay, and load only enough to show the first frame.
+    video.controls = true;
+    video.playsInline = true;
+    video.autoplay = false;
+    video.preload = 'metadata';
+  }
+  if (preview.querySelector('audio')) setVerb('shared audio');
+
+  if (dropsharePre) {
+    showCode(dropsharePre.textContent);              // Dropshare embedded the code
+  } else if (!hasMedia && looksLikeCode) {
+    fetch(body.dataset.previewUrl || body.dataset.fileUrl)   // load it ourselves
+      .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+      .then(showCode)
+      .catch(showIcon);
+  } else if (!hasMedia && !frame) {
+    showIcon();
+  }
+
+  function showIcon() {
+    preview.innerHTML = '';
+    var box = document.createElement('div');
+    box.className = 'file-icon';
+    box.innerHTML = '<svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
+    if (ext) {
+      var label = document.createElement('span');
+      label.className = 'ext';
+      label.textContent = ext;
+      box.appendChild(label);
+    }
+    preview.appendChild(box);
+  }
+
+  // ---------- Code view: line numbers, highlighting, copy button ----------
+  var MAX_LINES = 2000;                             // very long files load the rest on request
+  function showCode(text) {
+    text = text.replace(/\r\n?/g, '\n').replace(/\n$/, '');
+    var lines = text.split('\n');
+    body.classList.add('is-code');
+
+    preview.innerHTML = '';
+    var bar = document.createElement('div');
+    bar.className = 'code-bar';
+    var info = document.createElement('span');
+    var lang = LANGS[ext.toLowerCase()] || ext.toLowerCase();
+    setVerb(lang === 'plaintext' ? 'shared a text file' : 'shared a snippet');
+    info.textContent = (ext ? ext.toUpperCase() + ' · ' : '') + lines.length + (lines.length === 1 ? ' line' : ' lines');
+    var copyCode = document.createElement('button');
+    copyCode.type = 'button';
+    copyCode.className = 'btn';
+    var isText = lang === 'plaintext';
+    var copyLabel = isText ? 'Copy text' : 'Copy code';
+    copyCode.textContent = copyLabel;
+    copyCode.addEventListener('click', function () { copy(text, copyCode, copyLabel); });
+    bar.append(info, copyCode);
+
+    var wrap = document.createElement('div');
+    wrap.className = 'code-body';
+    var gutter = document.createElement('pre');
+    gutter.className = 'gutter';
+    gutter.setAttribute('aria-hidden', 'true');
+    var pre = document.createElement('pre');
+    pre.className = isText ? 'code is-text' : 'code';
+    gutter.hidden = isText;                         // plain text wraps, so line numbers would not line up
+    pre.tabIndex = 0;
+    pre.setAttribute('aria-label', 'File contents');
+    var code = document.createElement('code');
+    pre.appendChild(code);
+    wrap.append(gutter, pre);
+    preview.append(bar, wrap);
+
+    function render(all) {
+      var shown = all ? lines : lines.slice(0, MAX_LINES);
+      code.textContent = shown.join('\n');          // text only, so shared HTML never runs
+      gutter.textContent = shown.map(function (_, i) { return i + 1; }).join('\n');
+      highlight(code, lang);
+    }
+    render(false);
+
+    if (lines.length > MAX_LINES) {
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'show-all';
+      more.textContent = 'Show all ' + lines.length + ' lines';
+      more.addEventListener('click', function () { render(true); more.remove(); });
+      preview.appendChild(more);
+    }
+  }
+
+  var hljsLoading;
+  function highlight(el, lang) {
+    if (lang === 'plaintext') return;
+    if (!hljsLoading) {
+      hljsLoading = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js';
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+    hljsLoading.then(function () {
+      if (lang && window.hljs.getLanguage(lang)) el.className = 'language-' + lang;
+      window.hljs.highlightElement(el);
+    }).catch(function () {});                        // no highlighting is fine
+  }
+
+  // ---------- Copy link ----------
+  var copyLink = document.getElementById('copy-link');
+  copyLink.addEventListener('click', function () {
+    copy(location.href.split('#')[0], copyLink, 'Copy link');
+  });
+  function copy(text, button, label) {
+    var done = function () {
+      button.textContent = 'Copied';
+      setTimeout(function () { button.textContent = label; }, 1600);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+  }
+
+  // ---------- Checksum from the link's #hash, as Dropshare adds it ----------
+  var hash = location.hash.slice(1);
+  if (/^[a-f0-9]{64}$/i.test(hash)) {
+    document.getElementById('checksum-value').textContent = hash;
+    document.getElementById('checksum').hidden = false;
+  }
+
+  // ---------- Footer ----------
+  document.getElementById('footer').textContent = SETTINGS.footer || location.host;
+})();
+</script>
+</body>
+</html>
