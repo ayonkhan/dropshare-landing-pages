@@ -2,17 +2,14 @@
 
 [![License](https://img.shields.io/github/license/ayonkhan/dropshare-landing-pages)](LICENSE)
 
-A landing page template for [Dropshare](https://dropshare.app/), with light and dark themes and previews for images, video, code and text.
+Landing page templates for [Dropshare](https://dropshare.app/), with light and dark themes and previews for images, video, code and text.
 
-The template is one HTML file, [`card/index.html`](card/index.html). You paste it into Dropshare, and every file you share gets a card with a preview and a Download button. The card widens for code.
-
-<p>
-    <img src="https://raw.githubusercontent.com/ayonkhan/dropshare-landing-pages/main/.github/assets/card.png" alt="The card template in light and dark, side by side, showing a shared screenshot and a shared code file" width="768">
-</p>
+Each template is one HTML file. You paste it into Dropshare, and every file you share gets a page with a preview and a Download button.
 
 ## Contents
 
 - [Features](#features)
+- [Templates](#templates)
 - [Requirements](#requirements)
 - [Install](#install)
 - [Settings](#settings)
@@ -25,22 +22,42 @@ The template is one HTML file, [`card/index.html`](card/index.html). You paste i
 
 - **Light and dark:** follows the device by default, with a System, Light and Dark switch that the browser remembers.
 - **Previews for every file:** images, video and audio play in the page, and code and text files open in a viewer with line numbers and syntax colours. Any other file shows an icon with its type.
-- **Mobile-first:** works on a phone, with buttons that are easy to tap.
+- **Mobile-first:** every template works on a phone, with buttons that are easy to tap.
 - **One file:** no build step and no frameworks. The only outside script is the highlighter, and it loads only for code.
 - **Safe for shared code:** code and text are shown as plain text, so a shared HTML file never runs on your page.
 - **Private by default:** pages tell search engines not to index them.
 - **Your details:** your name, a Gravatar photo, an accent colour and a footer line, all set at the top of the file.
 
+## Templates
+
+All templates share the same features and settings. Only the layout differs.
+
+### Card
+
+One centred card with the preview on top and the details below. It widens for code. File: [`card/index.html`](card/index.html)
+
+<p>
+    <img src="https://raw.githubusercontent.com/ayonkhan/dropshare-landing-pages/main/.github/assets/card.png" alt="The card template in light and dark, side by side, showing a shared screenshot and a shared code file" width="768">
+</p>
+
+### Split
+
+A top bar, with the preview on the left and the details on the right. On a phone, the details move below the preview. File: [`split/index.html`](split/index.html)
+
+<p>
+    <img src="https://raw.githubusercontent.com/ayonkhan/dropshare-landing-pages/main/.github/assets/split.png" alt="The split template in light and dark, side by side, showing a shared screenshot and a shared code file" width="768">
+</p>
+
 ## Requirements
 
 - [Dropshare](https://dropshare.app/) for macOS
-- A connection that supports landing pages, such as Amazon S3, Cloudflare R2 or another S3-compatible service, Backblaze B2, FTP or SFTP. Dropshare's [landing page guide](https://kb.dropshare.app/how-to/how-to-set-up-landing-pages-for-uploads.html) lists them all.
+- A connection that supports landing pages. Dropshare's [landing page guide](https://kb.dropshare.app/how-to/how-to-set-up-landing-pages-for-uploads.html) lists them.
 
 ## Install
 
 ### 1. Copy the Template
 
-Open [`card/index.html`](card/index.html) and copy all of it.
+Open the template you want, [`card/index.html`](card/index.html) or [`split/index.html`](split/index.html), and copy all of it.
 
 ### 2. Add Your Settings
 
