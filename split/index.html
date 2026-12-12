@@ -411,7 +411,7 @@
     bar.className = 'code-bar';
     var info = document.createElement('span');
     var lang = LANGS[ext.toLowerCase()] || ext.toLowerCase();
-    setVerb(lang === 'plaintext' ? 'shared a text file' : 'shared a snippet');
+    setVerb(lang === 'plaintext' ? 'shared a text file' : 'shared a code file');
     info.textContent = (ext ? ext.toUpperCase() + ' · ' : '') + lines.length + (lines.length === 1 ? ' line' : ' lines');
     var copyCode = document.createElement('button');
     copyCode.type = 'button';
