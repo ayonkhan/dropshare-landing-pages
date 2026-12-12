@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-accent="azure">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,18 +14,20 @@
 
 <script>
   /*
-    Settings. Change these three values, then paste the whole file into
+    Settings. Change these four values, then paste the whole file into
     Dropshare › Settings › Landing Page › Custom.
   */
   var SETTINGS = {
     name: 'Your Name',      // shown as "Your Name shared a file"
     gravatarHash: '',       // SHA-256 of your email for a Gravatar photo; empty shows initials
+    accent: 'azure',        // indigo, coral, ocean, plum, azure, graphite or green
     footer: ''              // footer text; empty shows the site's address
   };
 
-  // Apply the saved theme before the page paints, so it never flashes.
+  // Apply the saved theme and the accent before the page paints, so it never flashes.
   (function () {
     var root = document.documentElement;
+    root.setAttribute('data-accent', SETTINGS.accent);
     try {
       var saved = localStorage.getItem('dslp-theme');
       if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
@@ -61,6 +63,21 @@
   }
   :root[data-theme="light"] { color-scheme: light; }
   :root[data-theme="dark"] { color-scheme: dark; }
+
+  [data-accent="indigo"] { --accent: light-dark(#3B4BC8, #8B97FF); --on-accent: light-dark(#FFFFFF, #0E1014); }
+  [data-accent="coral"] { --accent: light-dark(#C2410C, #FB923C); --on-accent: light-dark(#FFFFFF, #1A0E05); }
+  [data-accent="ocean"] { --accent: light-dark(#0369A1, #38BDF8); --on-accent: light-dark(#FFFFFF, #04121B); }
+  [data-accent="plum"] { --accent: light-dark(#7C3AED, #C4A7FF); --on-accent: light-dark(#FFFFFF, #150A26); }
+  [data-accent="green"] { --accent: light-dark(#0F7B5F, #4FD1A5); --on-accent: light-dark(#FFFFFF, #0B1A15); }
+  [data-accent="graphite"] {
+    --accent: light-dark(#2B2D31, #E4E5E8); --on-accent: light-dark(#FFFFFF, #111214);
+    --bg: light-dark(#F3F4F6, #111214); --surface: light-dark(#FFFFFF, #1A1B1E);
+    --border: light-dark(#E4E6EA, #2A2C30); --line: light-dark(#D3D6DC, #3A3D42);
+    --text: light-dark(#16181C, #ECEDEF); --muted: light-dark(#5C6068, #A0A4AB);
+    --well: light-dark(#E8EAEE, #222428); --chip: light-dark(#EEF0F3, #25272B);
+    --seg-on: light-dark(#FFFFFF, #33363B); --code: light-dark(#FAFAFB, #141517);
+    --line-no: light-dark(#80848C, #74787F);
+  }
 
   * { box-sizing: border-box; }
   html, body { margin: 0; }
