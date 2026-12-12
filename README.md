@@ -67,8 +67,9 @@ Change the settings at the top of the file. They are explained in [Settings](#se
 
 1. Open Dropshare's **Settings** and go to **Landing Page**.
 2. Tick **Create landing page for uploaded files**.
-3. Tick **Embed formatted previews for Code files**.
-4. Choose **Custom**, paste the template and save.
+3. Choose **Custom**, click **Open Editor** next to a custom design, paste the template and save.
+
+You can leave **Embed formatted previews for Code files** off. The templates load and colour code and text files themselves.
 
 ### 4. Try It
 
