@@ -76,6 +76,7 @@
   [hidden] { display: none !important; }
 
   .wrap { width: 100%; max-width: 520px; }
+  body.is-code .wrap { max-width: 760px; }
 
   /* Header */
   .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -115,8 +116,38 @@
     padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--text);
   }
 
+  /* Code */
+  .is-code .preview { display: block; background: var(--code); min-height: 0; }
+  .code-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 8px 8px 18px; border-bottom: 1px solid var(--border); background: var(--bg);
+    font-size: 13px; color: var(--muted);
+  }
+  /* The code scrolls inside its own box, so long files never stretch the page. */
+  .code-body { display: flex; align-items: flex-start; font: 13px/22px var(--mono); max-height: 70vh; overflow: auto; overscroll-behavior: contain; }
+  .gutter {
+    margin: 0; padding: 16px 12px 16px 18px; text-align: right; color: var(--line-no);
+    user-select: none; border-right: 1px solid var(--border); white-space: pre;
+    position: sticky; left: 0; z-index: 1; background: var(--code);   /* numbers stay put when scrolling sideways */
+  }
+  .code {
+    margin: 0; padding: 16px 18px; flex: 1 0 auto;
+    white-space: pre; tab-size: 4; color: var(--text);
+  }
+  .code code { font: inherit; }
+  .code.is-text { flex: 1 1 auto; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .show-all { display: block; width: 100%; padding: 12px; border: 0; border-top: 1px solid var(--border); background: var(--bg); color: var(--text); font: 500 14px var(--font); cursor: pointer; }
+  .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in, .hljs-type, .hljs-meta { color: var(--syn-keyword); }
+  .hljs-string, .hljs-attr, .hljs-regexp, .hljs-addition { color: var(--syn-string); }
+  .hljs-title, .hljs-name, .hljs-section, .hljs-selector-class, .hljs-selector-id, .hljs-attribute { color: var(--syn-function); }
+  .hljs-number, .hljs-symbol, .hljs-variable, .hljs-template-variable { color: var(--syn-number); }
+  .hljs-comment, .hljs-quote, .hljs-deletion { color: var(--syn-comment); font-style: italic; }
+
   /* Details and actions */
   .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 18px; }
+  .is-code .body { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px; border-top: 1px solid var(--border); }
+  .is-code .meta { flex: 1 1 260px; min-width: 0; }
+  .is-code .actions { flex: 1 1 280px; }
   .meta { display: flex; flex-direction: column; gap: 6px; }
   h1 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; overflow-wrap: anywhere; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -131,6 +162,11 @@
     display: flex; align-items: center; justify-content: center; gap: 8px;
   }
   .btn-primary { flex: none; height: 52px; border: 0; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 16px; }
+  .code-bar .btn { flex: none; height: 36px; padding: 0 12px; font-size: 13px; background: var(--surface); }
+  .is-code .actions { flex-direction: row-reverse; }
+  .is-code .btn-primary { flex: 1; height: 48px; font-size: 15px; }
+  .is-code .row { flex: 1; }
+  .is-code .btn-original { display: none; }
 
   /* Checksum and footer */
   details { font-size: 13px; color: var(--muted); padding: 0 6px; }
@@ -147,7 +183,7 @@
 </style>
 </head>
 
-<body data-share-date="__SHAREDATE__" data-unix-date="__UNIXSHAREDATE__" data-file-url="__PATH__">
+<body data-share-date="__SHAREDATE__" data-unix-date="__UNIXSHAREDATE__" data-file-type="__FILETYPE__" data-file-url="__PATH__" data-preview-url="__PREVIEWURL__">
 
   <header class="wrap top">
     <div class="who">
@@ -273,9 +309,15 @@
     extChip.hidden = false;
   }
 
+  var CODE_TYPES = /(source|script|plain-text|json|xml|yaml|markdown|html|css|property-list)/i;
+  var CODE_EXTS = /^(js|mjs|cjs|jsx|ts|tsx|json|html?|css|scss|sass|less|md|markdown|txt|log|xml|ya?ml|toml|ini|conf|env|sh|bash|zsh|fish|ps1|py|rb|php|go|rs|java|kt|kts|swift|c|h|cc|cpp|hpp|cs|fs|vb|sql|lua|pl|r|dart|scala|ex|exs|erl|hs|clj|elm|vue|svelte|astro|graphql|gql|dockerfile|makefile|gradle|tf|hcl|diff|patch|csv)$/i;
+  var LANGS = { js: 'javascript', mjs: 'javascript', cjs: 'javascript', jsx: 'javascript', ts: 'typescript', tsx: 'typescript', md: 'markdown', yml: 'yaml', sh: 'bash', zsh: 'bash', htm: 'xml', html: 'xml', vue: 'xml', svelte: 'xml', py: 'python', rb: 'ruby', rs: 'rust', kt: 'kotlin', cs: 'csharp', cc: 'cpp', hpp: 'cpp', h: 'c', txt: 'plaintext', log: 'plaintext', csv: 'plaintext', tf: 'ini', toml: 'ini', env: 'ini' };
+
   var preview = document.getElementById('preview');
+  var dropsharePre = preview.querySelector('pre');
   var hasMedia = preview.querySelector('img, video, audio');
   var frame = preview.querySelector('iframe, object, embed');   // e.g. a PDF, or a text file shown raw
+  var looksLikeCode = CODE_TYPES.test(body.dataset.fileType || '') || CODE_EXTS.test(ext);
 
   var image = preview.querySelector('img');
   var video = preview.querySelector('video');
@@ -304,6 +346,16 @@
   }
   if (preview.querySelector('audio')) setVerb('shared audio');
 
+  if (dropsharePre) {
+    showCode(dropsharePre.textContent);              // Dropshare embedded the code
+  } else if (!hasMedia && looksLikeCode) {
+    fetch(body.dataset.previewUrl || body.dataset.fileUrl)   // load it ourselves
+      .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+      .then(showCode)
+      .catch(showIcon);
+  } else if (!hasMedia && !frame) {
+    showIcon();
+  }
 
   function showIcon() {
     preview.innerHTML = '';
@@ -317,6 +369,80 @@
       box.appendChild(label);
     }
     preview.appendChild(box);
+  }
+
+  // ---------- Code view: line numbers, highlighting, copy button ----------
+  var MAX_LINES = 2000;                             // very long files load the rest on request
+  function showCode(text) {
+    text = text.replace(/\r\n?/g, '\n').replace(/\n$/, '');
+    var lines = text.split('\n');
+    body.classList.add('is-code');
+
+    preview.innerHTML = '';
+    var bar = document.createElement('div');
+    bar.className = 'code-bar';
+    var info = document.createElement('span');
+    var lang = LANGS[ext.toLowerCase()] || ext.toLowerCase();
+    setVerb(lang === 'plaintext' ? 'shared a text file' : 'shared a snippet');
+    info.textContent = (ext ? ext.toUpperCase() + ' · ' : '') + lines.length + (lines.length === 1 ? ' line' : ' lines');
+    var copyCode = document.createElement('button');
+    copyCode.type = 'button';
+    copyCode.className = 'btn';
+    var isText = lang === 'plaintext';
+    var copyLabel = isText ? 'Copy text' : 'Copy code';
+    copyCode.textContent = copyLabel;
+    copyCode.addEventListener('click', function () { copy(text, copyCode, copyLabel); });
+    bar.append(info, copyCode);
+
+    var wrap = document.createElement('div');
+    wrap.className = 'code-body';
+    var gutter = document.createElement('pre');
+    gutter.className = 'gutter';
+    gutter.setAttribute('aria-hidden', 'true');
+    var pre = document.createElement('pre');
+    pre.className = isText ? 'code is-text' : 'code';
+    gutter.hidden = isText;                         // plain text wraps, so line numbers would not line up
+    pre.tabIndex = 0;
+    pre.setAttribute('aria-label', 'File contents');
+    var code = document.createElement('code');
+    pre.appendChild(code);
+    wrap.append(gutter, pre);
+    preview.append(bar, wrap);
+
+    function render(all) {
+      var shown = all ? lines : lines.slice(0, MAX_LINES);
+      code.textContent = shown.join('\n');          // text only, so shared HTML never runs
+      gutter.textContent = shown.map(function (_, i) { return i + 1; }).join('\n');
+      highlight(code, lang);
+    }
+    render(false);
+
+    if (lines.length > MAX_LINES) {
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'show-all';
+      more.textContent = 'Show all ' + lines.length + ' lines';
+      more.addEventListener('click', function () { render(true); more.remove(); });
+      preview.appendChild(more);
+    }
+  }
+
+  var hljsLoading;
+  function highlight(el, lang) {
+    if (lang === 'plaintext') return;
+    if (!hljsLoading) {
+      hljsLoading = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js';
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+    hljsLoading.then(function () {
+      if (lang && window.hljs.getLanguage(lang)) el.className = 'language-' + lang;
+      window.hljs.highlightElement(el);
+    }).catch(function () {});                        // no highlighting is fine
   }
 
   // ---------- Copy link ----------
