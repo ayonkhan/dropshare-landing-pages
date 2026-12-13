@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/github/license/ayonkhan/dropshare-landing-pages)](LICENSE)
 
-Landing page templates for [Dropshare](https://dropshare.app/), with light and dark themes and previews for images, video, code and text.
+Landing page templates for [Dropshare](https://dropshare.app/), with light and dark themes and previews for image, video, code and text files.
 
 Each template is one HTML file. You paste it into Dropshare, and every file you share gets a page with a preview and a Download button.
 
@@ -49,6 +49,14 @@ A top bar, with the preview on the left and the details on the right. On a phone
     <img src="https://raw.githubusercontent.com/ayonkhan/dropshare-landing-pages/main/.github/assets/split.png" alt="The split template in light and dark, side by side, showing a shared screenshot and a shared code file" width="768">
 </p>
 
+### Focus
+
+A large preview in the middle, with a bar for the details below it. On a phone, the bar stays at the bottom of the screen. File: [`focus/index.html`](focus/index.html)
+
+<p>
+    <img src="https://raw.githubusercontent.com/ayonkhan/dropshare-landing-pages/main/.github/assets/focus.png" alt="The focus template in light and dark, side by side, showing a shared screenshot and a shared code file" width="768">
+</p>
+
 ## Requirements
 
 - [Dropshare](https://dropshare.app/) for macOS
@@ -58,7 +66,7 @@ A top bar, with the preview on the left and the details on the right. On a phone
 
 ### 1. Copy the Template
 
-Open the template you want, [`card/index.html`](card/index.html) or [`split/index.html`](split/index.html), and copy all of it.
+Open the template you want, [`card/index.html`](card/index.html), [`split/index.html`](split/index.html) or [`focus/index.html`](focus/index.html), and copy all of it.
 
 ### 2. Add Your Settings
 
